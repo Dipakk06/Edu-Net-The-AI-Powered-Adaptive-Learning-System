@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Student Dashboard</h2>
+<div class="alert alert-primary">Daily Goal: {{ daily_goal }}</div>
+<div class="row g-3 mb-3">
+  <div class="col-md-4"><div class="card card-body"><strong>XP</strong><p>{{ profile.xp_points }}</p></div></div>
+  <div class="col-md-4"><div class="card card-body"><strong>Streak</strong><p>{{ profile.streak_days }} days</p></div></div>
+  <div class="col-md-4"><div class="card card-body"><strong>Risk Radar</strong><p>{{ failure_probability }}% chance of failure</p></div></div>
+</div>
+<h4>My Courses</h4>
+<ul>
+  {% for enrollment in enrollments %}
+    <li><a href="/courses/{{ enrollment.course.id }}/">{{ enrollment.course.title }}</a></li>
+  {% empty %}
+    <li>No enrollments yet.</li>
+  {% endfor %}
+</ul>
+<a class="btn btn-outline-primary" href="/analytics/heatmap/">View Weakness Heatmap</a>
+{% endblock %}

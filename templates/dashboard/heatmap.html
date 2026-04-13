@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Weakness Heatmap</h2>
+<canvas id="radar" width="400" height="250"></canvas>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const ctx = document.getElementById('radar');
+new Chart(ctx, {
+  type: 'radar',
+  data: {
+    labels: {{ labels|safe }},
+    datasets: [{ label: 'Topic Strength %', data: {{ strengths|safe }}, fill: true }]
+  },
+  options: { scales: { r: { min: 0, max: 100 } } }
+});
+</script>
+{% endblock %}

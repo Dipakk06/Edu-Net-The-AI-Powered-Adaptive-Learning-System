@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{{ course.title }}</h2>
+<p>{{ course.description }}</p>
+{% if user.role == 'student' %}
+  <h4>Adaptive Knowledge Graph Status</h4>
+  <ul>
+    {% for item in concepts %}
+      <li>
+        <strong>{{ item.node.name }}</strong> -
+        {% if item.unlocked %}<span class="text-success">Unlocked</span>{% else %}<span class="text-danger">Locked</span>{% endif %}
+        <br><small>{{ item.message }}</small>
+      </li>
+    {% endfor %}
+  </ul>
+{% endif %}
+<h4>Modules</h4>
+<ul>
+  {% for module in modules %}
+    <li>{{ module.title }}
+      {% if module.quiz %}<a class="btn btn-sm btn-primary" href="/courses/module/{{ module.id }}/quiz/">Take Quiz</a>{% endif %}
+    </li>
+  {% endfor %}
+</ul>
+{% endblock %}
