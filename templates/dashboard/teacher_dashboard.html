@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Teacher Dashboard</h2>
+<h4>Your Courses</h4>
+<ul>
+  {% for course in courses %}<li>{{ course.title }}</li>{% empty %}<li>No courses yet.</li>{% endfor %}
+</ul>
+<h4>At-Risk Students</h4>
+<table class="table">
+  <tr><th>Student</th><th>Course</th><th>Avg Score</th></tr>
+  {% for student, course, avg in at_risk %}
+    <tr><td>{{ student.username }}</td><td>{{ course.title }}</td><td>{{ avg }}%</td></tr>
+  {% empty %}
+    <tr><td colspan="3">No at-risk students currently.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}
